@@ -1,0 +1,333 @@
+{
+  "ambiente": {
+    "onde": "máquina própria",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "nucleos_logicos": 12,
+    "ram": "23.8 GB",
+    "l3": "",
+    "simd": "SSE42 AVX F16C FMA3 AVX2",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "nucleos_fisicos": 6,
+    "freq_mhz": "2500 (máx. 2500)",
+    "cpu_ocupada_pct": 11.0,
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2",
+    "threads_torch": 6,
+    "threads_interop_torch": 6
+  },
+  "memoria_processo": {
+    "rss_mb": 842.46528,
+    "pico_mb": 953.163776
+  },
+  "dados": {
+    "n_treino": 2400,
+    "n_teste": 800,
+    "len_exemplo": 2174,
+    "len_teste_media": 1747.09375,
+    "len_teste_p50": 1784.0,
+    "len_teste_p95": 2321.45,
+    "len_teste_min": 911,
+    "len_teste_max": 2566
+  },
+  "qualidade_e_artefato": {
+    "n_parametros": 23610884,
+    "artefato_mb": 94.446733,
+    "artefato_comprimido_mb": 87.001615,
+    "f1_macro_teste": 0.9151995346491409,
+    "f1_por_classe_teste": {
+      "P1 · crítico": 0.9063291139240506,
+      "P2 · alto": 0.9151785714285714,
+      "P3 · médio": 0.9297297297297298,
+      "P4 · baixo": 0.9095607235142119
+    },
+    "f1_macro_verificacao": 0.9122821612244778,
+    "f1_por_classe_verificacao": {
+      "P1 · crítico": 0.9174219536757301,
+      "P2 · alto": 0.9022332506203474,
+      "P3 · médio": 0.9281234925229137,
+      "P4 · baixo": 0.90134994807892
+    },
+    "n_verificacao": 4000
+  },
+  "baseline": {
+    "n": 200,
+    "aquecimento": 20,
+    "repetido": {
+      "n": 200,
+      "media_ms": 18.62434449896682,
+      "dp_ms": 2.524280108798978,
+      "p50_ms": 18.29715000349097,
+      "p95_ms": 21.76085500686895,
+      "p99_ms": 23.687540044193128,
+      "min_ms": 14.521500037517399,
+      "max_ms": 45.483199995942414,
+      "cv_pct": 13.55365880897989,
+      "throughput_req_s": 54.65332031541562,
+      "replicas_pico": 8,
+      "custo_mensal_usd": 560.64,
+      "custo_por_1k_usd": 0.00048792400009309257,
+      "atende_contrato": false
+    },
+    "variado": {
+      "n": 200,
+      "media_ms": 15.730190501199104,
+      "dp_ms": 2.4962335978453587,
+      "p50_ms": 15.961649973178282,
+      "p95_ms": 19.6280400181422,
+      "p99_ms": 20.868425989174277,
+      "min_ms": 10.355700040236115,
+      "max_ms": 21.822099981363863,
+      "cv_pct": 15.869061456408124,
+      "throughput_req_s": 62.65016471858392,
+      "replicas_pico": 7,
+      "custo_mensal_usd": 490.56,
+      "custo_por_1k_usd": 0.00042564399928475414,
+      "atende_contrato": false
+    }
+  },
+  "profiling_componentes": {
+    "total_fim_a_fim_p50_ms": 18.19504998275079,
+    "soma_componentes_p50_ms": 14.618849992984906,
+    "componentes": [
+      {
+        "componente": "preprocess_lento",
+        "p50_ms": 6.8118499766569585,
+        "p95_ms": 8.775860027526504,
+        "cv_pct": 13.485286201042884,
+        "fracao_p": 0.3743792945397076,
+        "teto_amdahl": 1.5984125705434618
+      },
+      {
+        "componente": "conversao_tensor",
+        "p50_ms": 0.13665002188645303,
+        "p95_ms": 0.16211001202464104,
+        "cv_pct": 9.481046607830544,
+        "fracao_p": 0.007510285600534186,
+        "teto_amdahl": 1.007567116808942
+      },
+      {
+        "componente": "modelo_train_forward",
+        "p50_ms": 7.666049990803003,
+        "p95_ms": 10.417369991773734,
+        "cv_pct": 19.63394154170768,
+        "fracao_p": 0.421326129802916,
+        "teto_amdahl": 1.7280890869660686
+      },
+      {
+        "componente": "pos_processamento_argmax",
+        "p50_ms": 0.0043000036384910345,
+        "p95_ms": 0.006214989116415376,
+        "cv_pct": 80.5873472661693,
+        "fracao_p": 0.00023632821248457738,
+        "teto_amdahl": 1.0002363840767108
+      }
+    ],
+    "modelo_eval_no_grad_p50_ms": 8.510249957907945
+  },
+  "cprofile": {
+    "n_chamadas_perfiladas": 50,
+    "total_tt_s": 1.1537640999999998,
+    "ms_por_req_sob_cprofile": 23.075281999999994,
+    "top_tottime": [
+      {
+        "funcao": "<built-in method torch._C._nn.linear>",
+        "arquivo": "~",
+        "chamadas": 200,
+        "tottime_s": 0.3985384,
+        "cumtime_s": 0.3985384,
+        "tottime_ms_por_req": 7.970768,
+        "cumtime_ms_por_req": 7.970768,
+        "fracao_tottime": 0.3454245109550558,
+        "fracao_cumtime": 0.3454245109550558
+      },
+      {
+        "funcao": "preprocess_lento",
+        "arquivo": "tartaruga.py",
+        "chamadas": 50,
+        "tottime_s": 0.3469438,
+        "cumtime_s": 0.716968,
+        "tottime_ms_por_req": 6.9388760000000005,
+        "cumtime_ms_por_req": 14.339360000000001,
+        "fracao_tottime": 0.30070601087345333,
+        "fracao_cumtime": 0.6214164576623593
+      },
+      {
+        "funcao": "<method 'hexdigest' of '_hashlib.HASH' objects>",
+        "arquivo": "~",
+        "chamadas": 286500,
+        "tottime_s": 0.16882170000000002,
+        "cumtime_s": 0.16882170000000002,
+        "tottime_ms_por_req": 3.376434,
+        "cumtime_ms_por_req": 3.376434,
+        "fracao_tottime": 0.1463225454839512,
+        "fracao_cumtime": 0.1463225454839512
+      },
+      {
+        "funcao": "<built-in method _hashlib.openssl_md5>",
+        "arquivo": "~",
+        "chamadas": 286500,
+        "tottime_s": 0.10655440000000001,
+        "cumtime_s": 0.10655440000000001,
+        "tottime_ms_por_req": 2.131088,
+        "cumtime_ms_por_req": 2.131088,
+        "fracao_tottime": 0.09235371424713251,
+        "fracao_cumtime": 0.09235371424713251
+      },
+      {
+        "funcao": "<method 'encode' of 'str' objects>",
+        "arquivo": "~",
+        "chamadas": 286500,
+        "tottime_s": 0.0414334,
+        "cumtime_s": 0.0414334,
+        "tottime_ms_por_req": 0.8286680000000001,
+        "cumtime_ms_por_req": 0.8286680000000001,
+        "fracao_tottime": 0.0359115004531689,
+        "fracao_cumtime": 0.0359115004531689
+      },
+      {
+        "funcao": "<built-in method builtins.sum>",
+        "arquivo": "~",
+        "chamadas": 50,
+        "tottime_s": 0.021851100000000002,
+        "cumtime_s": 0.038396700000000006,
+        "tottime_ms_por_req": 0.437022,
+        "cumtime_ms_por_req": 0.7679340000000001,
+        "fracao_tottime": 0.01893896681305997,
+        "fracao_cumtime": 0.033279506616647206
+      },
+      {
+        "funcao": "<genexpr>",
+        "arquivo": "tartaruga.py",
+        "chamadas": 204850,
+        "tottime_s": 0.0165456,
+        "cumtime_s": 0.0165456,
+        "tottime_ms_por_req": 0.330912,
+        "cumtime_ms_por_req": 0.330912,
+        "fracao_tottime": 0.014340539803587234,
+        "fracao_cumtime": 0.014340539803587234
+      },
+      {
+        "funcao": "<built-in method torch.tensor>",
+        "arquivo": "~",
+        "chamadas": 50,
+        "tottime_s": 0.012516000000000001,
+        "cumtime_s": 0.012516000000000001,
+        "tottime_ms_por_req": 0.25032,
+        "cumtime_ms_por_req": 0.25032,
+        "fracao_tottime": 0.01084797143540868,
+        "fracao_cumtime": 0.01084797143540868
+      },
+      {
+        "funcao": "<method 'sub' of 're.Pattern' objects>",
+        "arquivo": "~",
+        "chamadas": 100,
+        "tottime_s": 0.0091391,
+        "cumtime_s": 0.0091391,
+        "tottime_ms_por_req": 0.182782,
+        "cumtime_ms_por_req": 0.182782,
+        "fracao_tottime": 0.007921116630340641,
+        "fracao_cumtime": 0.007921116630340641
+      },
+      {
+        "funcao": "<built-in method torch.relu>",
+        "arquivo": "~",
+        "chamadas": 150,
+        "tottime_s": 0.005800700000000001,
+        "cumtime_s": 0.005800700000000001,
+        "tottime_ms_por_req": 0.11601400000000002,
+        "cumtime_ms_por_req": 0.11601400000000002,
+        "fracao_tottime": 0.005027630864922908,
+        "fracao_cumtime": 0.005027630864922908
+      }
+    ],
+    "overhead_sem_cprofile_p50_ms": 18.178300000727177,
+    "overhead_com_cprofile_p50_ms": 23.925500019686297,
+    "overhead_fator": 1.3161571774439424
+  },
+  "verificacao_segundo_metodo": {
+    "ablacao": {
+      "baseline_completo": {
+        "n": 200,
+        "media_ms": 15.960035499883816,
+        "dp_ms": 2.3007852435708642,
+        "p50_ms": 15.701049997005612,
+        "p95_ms": 19.87076999794226,
+        "p99_ms": 21.027603048714795,
+        "min_ms": 12.09279999602586,
+        "max_ms": 23.461499949917197,
+        "cv_pct": 14.415915576050024,
+        "throughput_req_s": 63.69000800524249
+      },
+      "sem_preprocess": {
+        "n": 200,
+        "media_ms": 8.100864499283489,
+        "dp_ms": 1.3717896703004613,
+        "p50_ms": 8.174599992344156,
+        "p95_ms": 10.374920049798673,
+        "p99_ms": 11.000646002939902,
+        "min_ms": 5.547799984924495,
+        "max_ms": 11.320499994326383,
+        "cv_pct": 16.93386761896578,
+        "throughput_req_s": 122.33014470879804
+      },
+      "sem_modelo": {
+        "n": 200,
+        "media_ms": 7.538504500407726,
+        "dp_ms": 1.240878906760301,
+        "p50_ms": 7.160349981859326,
+        "p95_ms": 9.611090013640933,
+        "p99_ms": 10.762270954437541,
+        "min_ms": 5.873799964319915,
+        "max_ms": 15.636000025551766,
+        "cv_pct": 16.460544749866333,
+        "throughput_req_s": 139.65797796664825
+      },
+      "ganho_real_sem_preprocess": 1.9207117182137696,
+      "ganho_real_sem_modelo": 2.192776894535052,
+      "fracao_implicita_preprocess": 0.4793596610479455,
+      "fracao_implicita_modelo": 0.5439572523350416
+    },
+    "subetapas_preprocess_lento": {
+      "regex_e_lower_ms": {
+        "p50_ms": 0.09365001460537314,
+        "fracao_do_preprocess": 0.015693735751140532
+      },
+      "stopwords_lista_ms": {
+        "p50_ms": 0.5091999773867428,
+        "fracao_do_preprocess": 0.08533100526751845
+      },
+      "concatenacao_str_ms": {
+        "p50_ms": 0.13509998098015785,
+        "fracao_do_preprocess": 0.02263986194151711
+      },
+      "ngramas_md5_ms": {
+        "p50_ms": 4.955699987476692,
+        "fracao_do_preprocess": 0.8304691290558261
+      },
+      "norma_l2_python_ms": {
+        "p50_ms": 0.23579999106004834,
+        "fracao_do_preprocess": 0.039515025869578224
+      },
+      "total_ms": {
+        "p50_ms": 5.967350036371499,
+        "fracao_do_preprocess": 1.0
+      }
+    }
+  },
+  "hipotese_ia": {
+    "timeit_repetido_ms": 14.016570000094362,
+    "timeit_variado_ms": 12.91937300004065,
+    "diff_timeit_rep_vs_p50_pct": -23.39479100613977,
+    "diff_timeit_rep_vs_p95_pct": -35.588146717259306,
+    "diff_timeit_var_vs_p50_pct": -19.059915348662756,
+    "diff_timeit_var_vs_p95_pct": -34.178996027625416,
+    "fim_a_fim_train_p50_ms": 13.503150024916977,
+    "fim_a_fim_eval_no_grad_p50_ms": 13.407350023044273,
+    "reducao_apenas_eval_pct": 0.7094641005685798
+  }
+}
