@@ -1,0 +1,570 @@
+{
+  "threads_alvo": 2,
+  "ambiente": {
+    "onde": "máquina própria (limitada a 2 threads para simular alvo 2 vCPU / 4 GB)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "nucleos_logicos": 12,
+    "ram": "23.8 GB",
+    "l3": "",
+    "simd": "SSE42 AVX F16C FMA3 AVX2",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "nucleos_fisicos": 6,
+    "freq_mhz": "2500 (máx. 2500)",
+    "cpu_ocupada_pct": 23.2,
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2",
+    "threads_torch": 2,
+    "threads_interop_torch": 1,
+    "threads_ort": 2,
+    "ort_allow_spinning": 0
+  },
+  "ponto_de_partida_2thr": {
+    "baseline_repetido": {
+      "n": 200,
+      "media_ms": 13.205602500056557,
+      "p50_ms": 13.196049998441595,
+      "p95_ms": 14.94642499983456,
+      "p99_ms": 15.950468001137777,
+      "cv_pct": 7.547341071480967,
+      "throughput_req_s": 75.7802524329702
+    },
+    "baseline_variado": {
+      "n": 200,
+      "media_ms": 11.28159499992762,
+      "p50_ms": 11.39004999822646,
+      "p95_ms": 13.75992499924905,
+      "p99_ms": 14.958257001344458,
+      "cv_pct": 14.340454791866215,
+      "throughput_req_s": 87.79592716061033
+    }
+  },
+  "referencia_qualidade": {
+    "n_verificacao": 4000,
+    "f1_macro": 0.9122821612244778,
+    "f1_por_classe": {
+      "P1 · crítico": 0.9174219536757301,
+      "P2 · alto": 0.9022332506203474,
+      "P3 · médio": 0.9281234925229137,
+      "P4 · baixo": 0.90134994807892
+    }
+  },
+  "variantes": {
+    "pt_fp32_ref": {
+      "caminho": "modelo.pt",
+      "disco_mb": 94.446719,
+      "memoria": {
+        "rss_mb": 396.009472,
+        "pico_mb": 396.009472
+      },
+      "equivalencia": {
+        "max_abs_diff": 0.0,
+        "mean_abs_diff": 0.0,
+        "allclose_atol_1e5": true,
+        "allclose_atol_1e1": true,
+        "predicoes_alteradas": 0,
+        "pct_alteradas": 0.0
+      },
+      "qualidade": {
+        "f1_macro": 0.9122821612244778,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9174219536757301,
+          "P2 · alto": 0.9022332506203474,
+          "P3 · médio": 0.9281234925229137,
+          "P4 · baixo": 0.90134994807892
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.00 p.p. (orçamento: 1.00).",
+          "queda_pp": 0.0,
+          "ic_inf_pp": 0.0,
+          "ic_sup_pp": 0.0,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 0,
+            "so_novo_acerta": 0,
+            "p_valor": 1.0
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 7.256003000020428,
+        "p50_ms": 7.118749999790452,
+        "p95_ms": 9.345284997471026,
+        "p99_ms": 10.230600000504635,
+        "cv_pct": 17.495204357412767,
+        "throughput_req_s": 140.47410009193132
+      }
+    },
+    "pt_int8_dinamico": {
+      "caminho": "tartaruga_pt_int8.pt",
+      "disco_mb": 23.640399,
+      "memoria": {
+        "rss_mb": 421.957632,
+        "pico_mb": 491.368448
+      },
+      "equivalencia": {
+        "max_abs_diff": 0.3288228511810303,
+        "mean_abs_diff": 0.05487174540758133,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 11,
+        "pct_alteradas": 0.27499999999999997
+      },
+      "qualidade": {
+        "f1_macro": 0.9130510555655608,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9173387096774194,
+          "P2 · alto": 0.9044776119402985,
+          "P3 · médio": 0.9272289156626506,
+          "P4 · baixo": 0.9031589849818746
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.07 p.p. (orçamento: 1.00).",
+          "queda_pp": -0.07688943410829596,
+          "ic_inf_pp": -0.22794686716807785,
+          "ic_sup_pp": 0.07298332385560101,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 3,
+            "so_novo_acerta": 6,
+            "p_valor": 0.5078125
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 2.499397499850602,
+        "p50_ms": 2.4096500001178356,
+        "p95_ms": 3.83441499834589,
+        "p99_ms": 4.829932000138797,
+        "cv_pct": 31.283403043487144,
+        "throughput_req_s": 414.99802873906935
+      }
+    },
+    "pt_poda_nao_est_50": {
+      "caminho": "tartaruga_poda_nao_est_50.pt",
+      "disco_mb": 94.447497,
+      "memoria": {
+        "rss_mb": 397.02528,
+        "pico_mb": 397.02528
+      },
+      "equivalencia": {
+        "max_abs_diff": 0.5908493995666504,
+        "mean_abs_diff": 0.1319214105606079,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 5,
+        "pct_alteradas": 0.125
+      },
+      "qualidade": {
+        "f1_macro": 0.9135390546515845,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9195979899497487,
+          "P2 · alto": 0.9031296572280179,
+          "P3 · médio": 0.9285714285714286,
+          "P4 · baixo": 0.9028571428571428
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo -0.03 p.p. (orçamento: 1.00).",
+          "queda_pp": -0.12568934271066645,
+          "ic_inf_pp": -0.25119104492302174,
+          "ic_sup_pp": -0.02517922659019428,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 0,
+            "so_novo_acerta": 5,
+            "p_valor": 0.0625
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 6.981051499860769,
+        "p50_ms": 6.894849997479469,
+        "p95_ms": 8.93960000212246,
+        "p99_ms": 9.460464999210668,
+        "cv_pct": 17.860635390646003,
+        "throughput_req_s": 145.03578763360585
+      }
+    },
+    "pt_poda_est_50_ft": {
+      "caminho": "tartaruga_poda_est_50_ft.pt",
+      "disco_mb": 34.118523,
+      "memoria": {
+        "rss_mb": 276.525056,
+        "pico_mb": 276.525056
+      },
+      "equivalencia": {
+        "max_abs_diff": 1.0194724798202515,
+        "mean_abs_diff": 0.2608606219291687,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 101,
+        "pct_alteradas": 2.5250000000000004
+      },
+      "qualidade": {
+        "f1_macro": 0.9158062833048486,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9175662414131501,
+          "P2 · alto": 0.9100204498977505,
+          "P3 · médio": 0.9262650602409639,
+          "P4 · baixo": 0.9093733816675298
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.13 p.p. (orçamento: 1.00).",
+          "queda_pp": -0.3524122080370784,
+          "ic_inf_pp": -0.8287391787306969,
+          "ic_sup_pp": 0.12574719835501091,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 39,
+            "so_novo_acerta": 53,
+            "p_valor": 0.17498389846296153
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 2.4736380001195357,
+        "p50_ms": 2.3866000010457356,
+        "p95_ms": 3.82569000175863,
+        "p99_ms": 4.754914998884479,
+        "cv_pct": 32.61846474321525,
+        "throughput_req_s": 419.0061173057196
+      }
+    },
+    "pt_destilado_h512": {
+      "caminho": "tartaruga_destilado_h512.pt",
+      "disco_mb": 10.504059,
+      "memoria": {
+        "rss_mb": 229.044224,
+        "pico_mb": 229.044224
+      },
+      "equivalencia": {
+        "max_abs_diff": 2.6596579551696777,
+        "mean_abs_diff": 0.42785975337028503,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 109,
+        "pct_alteradas": 2.725
+      },
+      "qualidade": {
+        "f1_macro": 0.9001343693664463,
+        "f1_por_classe": {
+          "P1 · crítico": 0.904572564612326,
+          "P2 · alto": 0.8853439680957128,
+          "P3 · médio": 0.9246376811594202,
+          "P4 · baixo": 0.8859832635983264
+        },
+        "veredito": {
+          "conclusao": "INCONCLUSIVO",
+          "frase": "INCONCLUSIVO: o IC de 95% da queda (0.71 a 1.70 p.p.) cruza o orçamento de 1.00.",
+          "queda_pp": 1.2147791858031498,
+          "ic_inf_pp": 0.7114295101138924,
+          "ic_sup_pp": 1.7003135507095588,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 74,
+            "so_novo_acerta": 26,
+            "p_valor": 1.667362649450101e-06
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 0.35742750003919355,
+        "p50_ms": 0.2977999993163394,
+        "p95_ms": 0.8056999975451615,
+        "p99_ms": 1.0176409988707744,
+        "cv_pct": 61.34669862924533,
+        "throughput_req_s": 3357.958369025198
+      }
+    },
+    "onnx_fp32": {
+      "caminho": "tartaruga_fp32.onnx",
+      "disco_mb": 94.44471,
+      "memoria": {
+        "rss_mb": 159.985664,
+        "pico_mb": 200.486912
+      },
+      "equivalencia": {
+        "max_abs_diff": 1.9073486328125e-06,
+        "mean_abs_diff": 1.471145623099801e-07,
+        "allclose_atol_1e5": true,
+        "allclose_atol_1e1": true,
+        "predicoes_alteradas": 0,
+        "pct_alteradas": 0.0
+      },
+      "qualidade": {
+        "f1_macro": 0.9122821612244778,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9174219536757301,
+          "P2 · alto": 0.9022332506203474,
+          "P3 · médio": 0.9281234925229137,
+          "P4 · baixo": 0.90134994807892
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.00 p.p. (orçamento: 1.00).",
+          "queda_pp": 0.0,
+          "ic_inf_pp": 0.0,
+          "ic_sup_pp": 0.0,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 0,
+            "so_novo_acerta": 0,
+            "p_valor": 1.0
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 8.613143500006117,
+        "p50_ms": 8.603300000686431,
+        "p95_ms": 10.78304999791726,
+        "p99_ms": 11.511998998321358,
+        "cv_pct": 16.05479747364974,
+        "throughput_req_s": 116.2344681599169
+      }
+    },
+    "onnx_int8_dinamico": {
+      "caminho": "tartaruga_int8.onnx",
+      "disco_mb": 23.639407,
+      "memoria": {
+        "rss_mb": 95.821824,
+        "pico_mb": 104.648704
+      },
+      "equivalencia": {
+        "max_abs_diff": 0.1755993366241455,
+        "mean_abs_diff": 0.026843346655368805,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 4,
+        "pct_alteradas": 0.1
+      },
+      "qualidade": {
+        "f1_macro": 0.9127923173080964,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9168765743073047,
+          "P2 · alto": 0.9035785288270378,
+          "P3 · médio": 0.9281234925229137,
+          "P4 · baixo": 0.9025906735751296
+        },
+        "veredito": {
+          "conclusao": "DENTRO",
+          "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.05 p.p. (orçamento: 1.00).",
+          "queda_pp": -0.05101560836185959,
+          "ic_inf_pp": -0.15478616735720818,
+          "ic_sup_pp": 0.049767705790706426,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 1,
+            "so_novo_acerta": 3,
+            "p_valor": 0.625
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 1.77952300024117,
+        "p50_ms": 1.6654000010021264,
+        "p95_ms": 3.2654150010785084,
+        "p99_ms": 3.8770060014576266,
+        "cv_pct": 44.77476944485373,
+        "throughput_req_s": 600.4563464622714
+      }
+    },
+    "onnx_destilado_h512_fp32": {
+      "caminho": "tartaruga_destilado_h512_fp32.onnx",
+      "disco_mb": 10.50128,
+      "memoria": {
+        "rss_mb": 75.956224,
+        "pico_mb": 82.8416
+      },
+      "equivalencia": {
+        "max_abs_diff": 2.659658908843994,
+        "mean_abs_diff": 0.42785972356796265,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 109,
+        "pct_alteradas": 2.725
+      },
+      "qualidade": {
+        "f1_macro": 0.9001343693664463,
+        "f1_por_classe": {
+          "P1 · crítico": 0.904572564612326,
+          "P2 · alto": 0.8853439680957128,
+          "P3 · médio": 0.9246376811594202,
+          "P4 · baixo": 0.8859832635983264
+        },
+        "veredito": {
+          "conclusao": "INCONCLUSIVO",
+          "frase": "INCONCLUSIVO: o IC de 95% da queda (0.71 a 1.70 p.p.) cruza o orçamento de 1.00.",
+          "queda_pp": 1.2147791858031498,
+          "ic_inf_pp": 0.7114295101138924,
+          "ic_sup_pp": 1.7003135507095588,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 74,
+            "so_novo_acerta": 26,
+            "p_valor": 1.667362649450101e-06
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 0.32424350016299286,
+        "p50_ms": 0.24654999833728652,
+        "p95_ms": 0.7813950009222024,
+        "p99_ms": 0.9340229996087124,
+        "cv_pct": 67.05172822304326,
+        "throughput_req_s": 4055.972446740702
+      }
+    },
+    "onnx_destilado_h512_int8": {
+      "caminho": "tartaruga_destilado_h512_int8.onnx",
+      "disco_mb": 2.635115,
+      "memoria": {
+        "rss_mb": 66.822144,
+        "pico_mb": 66.822144
+      },
+      "equivalencia": {
+        "max_abs_diff": 2.730895519256592,
+        "mean_abs_diff": 0.4296133816242218,
+        "allclose_atol_1e5": false,
+        "allclose_atol_1e1": false,
+        "predicoes_alteradas": 111,
+        "pct_alteradas": 2.775
+      },
+      "qualidade": {
+        "f1_macro": 0.8988553666328812,
+        "f1_por_classe": {
+          "P1 · crítico": 0.9031296572280179,
+          "P2 · alto": 0.8843469591226321,
+          "P3 · médio": 0.9246376811594202,
+          "P4 · baixo": 0.8833071690214548
+        },
+        "veredito": {
+          "conclusao": "INCONCLUSIVO",
+          "frase": "INCONCLUSIVO: o IC de 95% da queda (0.84 a 1.86 p.p.) cruza o orçamento de 1.00.",
+          "queda_pp": 1.342679459159657,
+          "ic_inf_pp": 0.8400144084926825,
+          "ic_sup_pp": 1.8555085416485388,
+          "confianca": 0.95,
+          "mcnemar": {
+            "so_ref_acerta": 78,
+            "so_novo_acerta": 25,
+            "p_valor": 1.609927176950882e-07
+          }
+        }
+      },
+      "latencia_modelo_2thr": {
+        "n": 200,
+        "media_ms": 0.07901649996711058,
+        "p50_ms": 0.06765000216546468,
+        "p95_ms": 0.12273999927856492,
+        "p99_ms": 0.16536399692995432,
+        "cv_pct": 35.1973280162435,
+        "throughput_req_s": 14781.965528310062
+      }
+    }
+  },
+  "extras": {
+    "poda_nao_est_50_zlib_mb": 52.196371,
+    "poda_est_50_f1_antes_ft": 0.9120275953158947,
+    "onnx_fp32_info": {
+      "ir_version": 8,
+      "opset": 17,
+      "n_nos": 7,
+      "ops": [
+        "Gemm",
+        "Relu",
+        "Gemm",
+        "Relu",
+        "Gemm",
+        "Relu",
+        "Gemm"
+      ]
+    },
+    "onnx_destilado_info": {
+      "ir_version": 8,
+      "opset": 17,
+      "n_nos": 7,
+      "ops": [
+        "Gemm",
+        "Relu",
+        "Gemm",
+        "Relu",
+        "Gemm",
+        "Relu",
+        "Gemm"
+      ]
+    }
+  },
+  "fim_a_fim_rapido_2thr": {
+    "e2e_pt_fp32_rapido": {
+      "n": 200,
+      "media_ms": 8.949198000191245,
+      "p50_ms": 8.73670000146376,
+      "p95_ms": 12.386279998099777,
+      "p99_ms": 14.281900000605653,
+      "cv_pct": 21.57536759525802,
+      "throughput_req_s": 114.45969299992657,
+      "replicas_pico": 4,
+      "custo_mensal_usd": 280.32
+    },
+    "e2e_onnx_fp32_rapido": {
+      "n": 200,
+      "media_ms": 10.49749800016798,
+      "p50_ms": 10.030449999248958,
+      "p95_ms": 14.515715000015911,
+      "p99_ms": 17.885390002775235,
+      "cv_pct": 21.180062269162082,
+      "throughput_req_s": 99.69642439520422,
+      "replicas_pico": 5,
+      "custo_mensal_usd": 350.4
+    },
+    "e2e_onnx_int8_rapido": {
+      "n": 200,
+      "media_ms": 3.5184484999990673,
+      "p50_ms": 3.367600000274251,
+      "p95_ms": 4.949229999328963,
+      "p99_ms": 5.760179999015229,
+      "cv_pct": 22.59627117573149,
+      "throughput_req_s": 296.9473808999174,
+      "replicas_pico": 2,
+      "custo_mensal_usd": 140.16
+    },
+    "e2e_onnx_dest_fp32_rapido": {
+      "n": 200,
+      "media_ms": 2.326737499988667,
+      "p50_ms": 2.2239500012801727,
+      "p95_ms": 3.625320000355713,
+      "p99_ms": 4.2852440014394215,
+      "cv_pct": 30.149192648466045,
+      "throughput_req_s": 449.65039655764286,
+      "replicas_pico": 1,
+      "custo_mensal_usd": 70.08
+    },
+    "e2e_onnx_dest_int8_rapido": {
+      "n": 200,
+      "media_ms": 1.3752335000572202,
+      "p50_ms": 1.2643499994737795,
+      "p95_ms": 2.2050400002626698,
+      "p99_ms": 2.4624890011182283,
+      "cv_pct": 30.671443097335636,
+      "throughput_req_s": 790.92023602341,
+      "replicas_pico": 1,
+      "custo_mensal_usd": 70.08
+    }
+  }
+}
