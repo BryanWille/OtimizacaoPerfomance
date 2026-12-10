@@ -1,0 +1,454 @@
+{
+  "demanda_pico_req_s": 1600,
+  "lambda_por_replica_2rep": 800.0,
+  "threads_alvo": 2,
+  "ambiente": {
+    "onde": "máquina própria (limitada a 2 threads para simular alvo 2 vCPU / 4 GB)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "nucleos_logicos": 12,
+    "ram": "23.8 GB",
+    "l3": "",
+    "simd": "SSE42 AVX F16C FMA3 AVX2",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "nucleos_fisicos": 6,
+    "freq_mhz": "2500 (máx. 2500)",
+    "cpu_ocupada_pct": 46.2,
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2",
+    "threads_torch": 2,
+    "threads_interop_torch": 1,
+    "threads_ort": 2,
+    "ort_allow_spinning": 0
+  },
+  "preprocess_rapido": {
+    "n": 200,
+    "media_ms": 0.8921860000555171,
+    "p50_ms": 0.8770000022195745,
+    "p95_ms": 1.3249000043288062,
+    "p99_ms": 1.885651996781233,
+    "cv_pct": 32.16188993641193,
+    "throughput_req_s": 1140.2508523023128
+  },
+  "curva_lote": [
+    {
+      "lote": 1,
+      "p50_ms": 0.7559499972558115,
+      "p95_ms": 1.7717799997626567,
+      "ms_item": 0.7559499972558115,
+      "req_s": 1322.8388168928093,
+      "espera_800_ms": 0.0,
+      "p95_e2e_800_ms": 2.648780001982231,
+      "cabe_800": true,
+      "espera_1600_ms": 0.0,
+      "p95_e2e_1600_ms": 2.648780001982231,
+      "cabe_1600": true
+    },
+    {
+      "lote": 2,
+      "p50_ms": 0.8431999958702363,
+      "p95_ms": 2.050324998708674,
+      "ms_item": 0.42159999793511815,
+      "req_s": 2371.9165201559,
+      "espera_800_ms": 1.25,
+      "p95_e2e_800_ms": 4.177325000928248,
+      "cabe_800": false,
+      "espera_1600_ms": 0.625,
+      "p95_e2e_1600_ms": 3.5523250009282483,
+      "cabe_1600": true
+    },
+    {
+      "lote": 4,
+      "p50_ms": 0.9684000033303164,
+      "p95_ms": 2.275760001430171,
+      "ms_item": 0.2421000008325791,
+      "req_s": 4130.5245624164045,
+      "espera_800_ms": 3.75,
+      "p95_e2e_800_ms": 6.902760003649746,
+      "cabe_800": false,
+      "espera_1600_ms": 1.875,
+      "p95_e2e_1600_ms": 5.027760003649746,
+      "cabe_1600": false
+    },
+    {
+      "lote": 8,
+      "p50_ms": 2.072599996608915,
+      "p95_ms": 4.167719998076791,
+      "ms_item": 0.25907499957611435,
+      "req_s": 3859.88613967442,
+      "espera_800_ms": 8.75,
+      "p95_e2e_800_ms": 13.794720000296365,
+      "cabe_800": false,
+      "espera_1600_ms": 4.375,
+      "p95_e2e_1600_ms": 9.419720000296365,
+      "cabe_1600": false
+    },
+    {
+      "lote": 16,
+      "p50_ms": 1.7543000030855183,
+      "p95_ms": 3.465300001334981,
+      "ms_item": 0.10964375019284489,
+      "req_s": 9120.446885856863,
+      "espera_800_ms": 18.75,
+      "p95_e2e_800_ms": 23.092300003554556,
+      "cabe_800": false,
+      "espera_1600_ms": 9.375,
+      "p95_e2e_1600_ms": 13.717300003554556,
+      "cabe_1600": false
+    },
+    {
+      "lote": 32,
+      "p50_ms": 2.630150000186404,
+      "p95_ms": 4.822875004174421,
+      "ms_item": 0.08219218750582513,
+      "req_s": 12166.606466449477,
+      "espera_800_ms": 38.75,
+      "p95_e2e_800_ms": 44.449875006393995,
+      "cabe_800": false,
+      "espera_1600_ms": 19.375,
+      "p95_e2e_1600_ms": 25.074875006393995,
+      "cabe_1600": false
+    },
+    {
+      "lote": 64,
+      "p50_ms": 5.0521000048320275,
+      "p95_ms": 7.303545005561317,
+      "ms_item": 0.07893906257550043,
+      "req_s": 12667.99943365885,
+      "espera_800_ms": 78.75,
+      "p95_e2e_800_ms": 86.93054500778089,
+      "cabe_800": false,
+      "espera_1600_ms": 39.375,
+      "p95_e2e_1600_ms": 47.55554500778089,
+      "cabe_1600": false
+    },
+    {
+      "lote": 128,
+      "p50_ms": 9.137299999565585,
+      "p95_ms": 12.197460001334546,
+      "ms_item": 0.07138515624660613,
+      "req_s": 14008.514550916081,
+      "espera_800_ms": 158.75,
+      "p95_e2e_800_ms": 171.82446000355412,
+      "cabe_800": false,
+      "espera_1600_ms": 79.375,
+      "p95_e2e_1600_ms": 92.44946000355412,
+      "cabe_1600": false
+    },
+    {
+      "lote": 256,
+      "p50_ms": 17.318549998890376,
+      "p95_ms": 21.145104997776798,
+      "ms_item": 0.06765058593316553,
+      "req_s": 14781.837972370799,
+      "espera_800_ms": 318.75,
+      "p95_e2e_800_ms": 340.7721049999964,
+      "cabe_800": false,
+      "espera_1600_ms": 159.375,
+      "p95_e2e_1600_ms": 181.39710499999637,
+      "cabe_1600": false
+    }
+  ],
+  "carga_aberta": {
+    "baseline_t2_sem_lote_1w_2thr": [
+      {
+        "taxa_alvo_req_s": 100,
+        "trabalhadores": 1,
+        "n": 489,
+        "p50_ms": 3.2433419473818503,
+        "p95_ms": 6.886696256697176,
+        "p99_ms": 9.181231049878988,
+        "cv_pct": 41.44784581692034,
+        "servico_p50_ms": 2.523700000892859,
+        "vazao_atendida_req_s": 98.03052866717316,
+        "atraso_gerador_p99_ms": 1.6196720686275514,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 200,
+        "trabalhadores": 1,
+        "n": 981,
+        "p50_ms": 4.508133759372868,
+        "p95_ms": 18.96114480041433,
+        "p99_ms": 26.11341123702006,
+        "cv_pct": 81.67735266163999,
+        "servico_p50_ms": 2.618300000904128,
+        "vazao_atendida_req_s": 196.3578402863945,
+        "atraso_gerador_p99_ms": 2.019101200858137,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 300,
+        "trabalhadores": 1,
+        "n": 1431,
+        "p50_ms": 4.873884536209516,
+        "p95_ms": 33.491945829155156,
+        "p99_ms": 91.13983556453614,
+        "cv_pct": 158.94336569737004,
+        "servico_p50_ms": 2.1568000011029653,
+        "vazao_atendida_req_s": 286.64039909805257,
+        "atraso_gerador_p99_ms": 46.432153604837495,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 400,
+        "trabalhadores": 1,
+        "n": 1961,
+        "p50_ms": 11.687492216879036,
+        "p95_ms": 59.86265342653496,
+        "p99_ms": 74.74414529133357,
+        "cv_pct": 94.06654413468996,
+        "servico_p50_ms": 2.0527000015135854,
+        "vazao_atendida_req_s": 391.8664471316128,
+        "atraso_gerador_p99_ms": 1.8964842645800677,
+        "lote_medio_formado": 1.0
+      }
+    ],
+    "lote_dinamico_N4_T1.5ms_8w_2thr": [
+      {
+        "taxa_alvo_req_s": 100,
+        "trabalhadores": 8,
+        "n": 489,
+        "p50_ms": 11.568730122235138,
+        "p95_ms": 19.73843472660519,
+        "p99_ms": 21.72877071017865,
+        "cv_pct": 44.70717434987546,
+        "servico_p50_ms": 11.11970000056317,
+        "vazao_atendida_req_s": 98.25513292020405,
+        "atraso_gerador_p99_ms": 1.5156285651028163,
+        "lote_medio_formado": 2.0238095238095237
+      },
+      {
+        "taxa_alvo_req_s": 200,
+        "trabalhadores": 8,
+        "n": 981,
+        "p50_ms": 9.595456496754196,
+        "p95_ms": 18.430849333526567,
+        "p99_ms": 21.221038853400415,
+        "cv_pct": 47.13044682679814,
+        "servico_p50_ms": 8.988000001409091,
+        "vazao_atendida_req_s": 196.32263930177032,
+        "atraso_gerador_p99_ms": 2.185422426555308,
+        "lote_medio_formado": 2.8674698795180724
+      },
+      {
+        "taxa_alvo_req_s": 400,
+        "trabalhadores": 8,
+        "n": 1961,
+        "p50_ms": 8.478108895360492,
+        "p95_ms": 16.808176806080155,
+        "p99_ms": 19.921907229581862,
+        "cv_pct": 45.92140800719725,
+        "servico_p50_ms": 7.43730000249343,
+        "vazao_atendida_req_s": 392.59705088054017,
+        "atraso_gerador_p99_ms": 2.9393252276349857,
+        "lote_medio_formado": 3.5223214285714284
+      },
+      {
+        "taxa_alvo_req_s": 600,
+        "trabalhadores": 8,
+        "n": 2992,
+        "p50_ms": 10.72960437159054,
+        "p95_ms": 24.246350747489483,
+        "p99_ms": 29.02080690400909,
+        "cv_pct": 50.65295629401723,
+        "servico_p50_ms": 8.644300000014482,
+        "vazao_atendida_req_s": 599.0393663205535,
+        "atraso_gerador_p99_ms": 3.846364132623426,
+        "lote_medio_formado": 3.844587352625938
+      },
+      {
+        "taxa_alvo_req_s": 800,
+        "trabalhadores": 8,
+        "n": 4078,
+        "p50_ms": 503.06520346930483,
+        "p95_ms": 897.8365653332728,
+        "p99_ms": 943.4683933302586,
+        "cv_pct": 43.5655452731879,
+        "servico_p50_ms": 11.147750003146939,
+        "vazao_atendida_req_s": 705.3554672922064,
+        "atraso_gerador_p99_ms": 5.26688740043028,
+        "lote_medio_formado": 4.0
+      }
+    ],
+    "lote_dinamico_N4_T1.5ms_8w_1thr": [
+      {
+        "taxa_alvo_req_s": 200,
+        "trabalhadores": 8,
+        "n": 981,
+        "p50_ms": 10.55149579042336,
+        "p95_ms": 20.321438627433963,
+        "p99_ms": 22.76173676364124,
+        "cv_pct": 45.6258663245529,
+        "servico_p50_ms": 10.040499997558072,
+        "vazao_atendida_req_s": 196.0916632778925,
+        "atraso_gerador_p99_ms": 2.1805162163218483,
+        "lote_medio_formado": 2.8813559322033897
+      },
+      {
+        "taxa_alvo_req_s": 400,
+        "trabalhadores": 8,
+        "n": 1961,
+        "p50_ms": 10.227953374851495,
+        "p95_ms": 22.64860612922348,
+        "p99_ms": 37.95162188034738,
+        "cv_pct": 55.592360916868344,
+        "servico_p50_ms": 9.02219999989029,
+        "vazao_atendida_req_s": 393.1998254684321,
+        "atraso_gerador_p99_ms": 3.5465361157548636,
+        "lote_medio_formado": 3.5647590361445785
+      },
+      {
+        "taxa_alvo_req_s": 600,
+        "trabalhadores": 8,
+        "n": 2992,
+        "p50_ms": 161.25703667785274,
+        "p95_ms": 270.5011783928057,
+        "p99_ms": 290.4352297147853,
+        "cv_pct": 33.93480797784134,
+        "servico_p50_ms": 13.232050001533935,
+        "vazao_atendida_req_s": 580.2291486343792,
+        "atraso_gerador_p99_ms": 5.402886252923056,
+        "lote_medio_formado": 3.994432071269488
+      },
+      {
+        "taxa_alvo_req_s": 800,
+        "trabalhadores": 8,
+        "n": 4078,
+        "p50_ms": 1398.9714803938114,
+        "p95_ms": 2264.358469956642,
+        "p99_ms": 2322.0489629856456,
+        "cv_pct": 42.981018732271096,
+        "servico_p50_ms": 12.891599999420578,
+        "vazao_atendida_req_s": 585.2208383910524,
+        "atraso_gerador_p99_ms": 56.39333152517793,
+        "lote_medio_formado": 4.0
+      }
+    ],
+    "hipotese_ia_sem_lote_8w_4thr": [
+      {
+        "taxa_alvo_req_s": 200,
+        "trabalhadores": 8,
+        "n": 981,
+        "p50_ms": 3.9714095400995575,
+        "p95_ms": 10.673619450244587,
+        "p99_ms": 16.98727997427347,
+        "cv_pct": 66.09553255319955,
+        "servico_p50_ms": 3.2852999938768335,
+        "vazao_atendida_req_s": 196.3937935398162,
+        "atraso_gerador_p99_ms": 4.579366079997272,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 400,
+        "trabalhadores": 8,
+        "n": 1961,
+        "p50_ms": 5.470518350193743,
+        "p95_ms": 17.24420972459484,
+        "p99_ms": 27.69223849609262,
+        "cv_pct": 75.05409501603944,
+        "servico_p50_ms": 4.041300002427306,
+        "vazao_atendida_req_s": 392.79319194734086,
+        "atraso_gerador_p99_ms": 6.699580962595077,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 600,
+        "trabalhadores": 8,
+        "n": 2992,
+        "p50_ms": 14.412381649890449,
+        "p95_ms": 50.81295500858685,
+        "p99_ms": 86.1455876023684,
+        "cv_pct": 87.63898264671035,
+        "servico_p50_ms": 5.873750000318978,
+        "vazao_atendida_req_s": 590.157693798411,
+        "atraso_gerador_p99_ms": 18.57520346129604,
+        "lote_medio_formado": 1.0
+      },
+      {
+        "taxa_alvo_req_s": 800,
+        "trabalhadores": 8,
+        "n": 4078,
+        "p50_ms": 1354.3195344427659,
+        "p95_ms": 1961.8230117663188,
+        "p99_ms": 2024.1637139705563,
+        "cv_pct": 43.551783825102184,
+        "servico_p50_ms": 9.007349999592407,
+        "vazao_atendida_req_s": 598.0825073536847,
+        "atraso_gerador_p99_ms": 39.49136389608611,
+        "lote_medio_formado": 1.0
+      }
+    ]
+  },
+  "qualidade_preservada": {
+    "n_verificacao": 4000,
+    "lote1_vs_lote4": {
+      "allclose_1e4": false,
+      "max_abs_diff": 0.23180294036865234,
+      "predicoes_alteradas": 6,
+      "veredito": {
+        "conclusao": "DENTRO",
+        "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.20 p.p. (orçamento: 1.00).",
+        "queda_pp": 0.07638748667567752,
+        "ic_inf_pp": -0.02467299901580566,
+        "ic_sup_pp": 0.20193457111961324,
+        "confianca": 0.95,
+        "mcnemar": {
+          "so_ref_acerta": 4,
+          "so_novo_acerta": 1,
+          "p_valor": 0.375
+        }
+      }
+    },
+    "ref_fp32_vs_lote1": {
+      "predicoes_alteradas": 6,
+      "veredito": {
+        "conclusao": "DENTRO",
+        "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.00 p.p. (orçamento: 1.00).",
+        "queda_pp": -0.10183438153061886,
+        "ic_inf_pp": -0.2307669452892086,
+        "ic_sup_pp": 0.0008777167782064474,
+        "confianca": 0.95,
+        "mcnemar": {
+          "so_ref_acerta": 1,
+          "so_novo_acerta": 5,
+          "p_valor": 0.21875
+        }
+      }
+    },
+    "ref_fp32_vs_lote4": {
+      "predicoes_alteradas": 4,
+      "f1_macro_ref": 0.9122821612244778,
+      "f1_macro_lote4": 0.9125366301730272,
+      "f1_por_classe_ref": {
+        "P1 · crítico": 0.9174219536757301,
+        "P2 · alto": 0.9022332506203474,
+        "P3 · médio": 0.9281234925229137,
+        "P4 · baixo": 0.90134994807892
+      },
+      "f1_por_classe_lote4": {
+        "P1 · crítico": 0.9178841309823678,
+        "P2 · alto": 0.9025844930417495,
+        "P3 · médio": 0.9281234925229137,
+        "P4 · baixo": 0.9015544041450777
+      },
+      "veredito": {
+        "conclusao": "DENTRO",
+        "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.05 p.p. (orçamento: 1.00).",
+        "queda_pp": -0.025446894854941338,
+        "ic_inf_pp": -0.1259411555372264,
+        "ic_sup_pp": 0.051967687263802236,
+        "confianca": 0.95,
+        "mcnemar": {
+          "so_ref_acerta": 1,
+          "so_novo_acerta": 2,
+          "p_valor": 1.0
+        }
+      }
+    }
+  }
+}
