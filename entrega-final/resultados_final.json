@@ -1,0 +1,143 @@
+{
+  "tempo_execucao_total_s": 35.00207190000219,
+  "ambiente": {
+    "onde": "máquina própria (desktop na tomada, limitada a 2 threads para alvo 2 vCPU / 4 GB)",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "nucleos_logicos": 12,
+    "ram": "23.8 GB",
+    "l3": "",
+    "simd": "SSE42 AVX F16C FMA3 AVX2",
+    "sistema": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "nucleos_fisicos": 6,
+    "freq_mhz": "2500 (máx. 2500)",
+    "cpu_ocupada_pct": 3.6,
+    "torch": "2.15.0",
+    "numpy": "2.5.5",
+    "numba": "0.68.1",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.29.0",
+    "psutil": "7.2.2",
+    "threads_torch": 2,
+    "threads_interop_torch": 1,
+    "threads_ort": 2,
+    "ort_allow_spinning": 0,
+    "energia_e_processos": "desktop na tomada; sem cargas pesadas concorrentes além do SO Windows 11"
+  },
+  "artefato_fp32_mb": 94.446719,
+  "artefato_int8_mb": 23.639407,
+  "evolucao_serial_2thr": {
+    "baseline_m1": {
+      "n": 200,
+      "media_ms": 8.73948449974705,
+      "p50_ms": 8.876450003299396,
+      "p95_ms": 10.008820002258288,
+      "p99_ms": 10.414319999399595,
+      "cv_pct": 10.231157834896912,
+      "throughput_req_s": 112.6576502575126,
+      "custo_400_usd": 280.32,
+      "custo_1600_usd": 1051.2
+    },
+    "intervencao_m2": {
+      "n": 200,
+      "media_ms": 1.4984075009124354,
+      "p50_ms": 1.4667499999632128,
+      "p95_ms": 1.848430002428357,
+      "p99_ms": 2.126490008231485,
+      "cv_pct": 14.961308921914368,
+      "throughput_req_s": 681.7794443668524,
+      "custo_400_usd": 70.08,
+      "custo_1600_usd": 210.24000000000004
+    },
+    "ganho_m1_para_m2": {
+      "ganho_p50": 6.051781151199608,
+      "ganho_p50_ic95": [
+        5.896926323927625,
+        6.16303518149789
+      ],
+      "ganho_p95": 5.414768202804162,
+      "ganho_p95_ic95": [
+        4.970693565325668,
+        5.645048950977664
+      ]
+    }
+  },
+  "carga_aberta_final": {
+    "400": {
+      "n": 1961,
+      "media_ms": 6.866685376705721,
+      "p50_ms": 6.1634319863514975,
+      "p95_ms": 14.422569554881193,
+      "p99_ms": 18.32531441177707,
+      "cv_pct": 54.197477971648844,
+      "throughput_req_s": 162.2472677908075,
+      "vazao_atendida_req_s": 392.78483246966465,
+      "atraso_gerador_p99_ms": 1.811336856917481,
+      "lote_medio": 3.5014792899408285
+    },
+    "600": {
+      "n": 2992,
+      "media_ms": 8.198168099834172,
+      "p50_ms": 6.39303131174529,
+      "p95_ms": 14.778894513437983,
+      "p99_ms": 72.54164014666463,
+      "cv_pct": 117.2261988279459,
+      "throughput_req_s": 156.42031944420452,
+      "vazao_atendida_req_s": 598.9921941357082,
+      "atraso_gerador_p99_ms": 29.85649015216044,
+      "lote_medio": 3.748171368861024
+    },
+    "800": {
+      "n": 4078,
+      "media_ms": 14.262307461191378,
+      "p50_ms": 8.41759368631756,
+      "p95_ms": 50.100573123927454,
+      "p99_ms": 63.17184841114795,
+      "cv_pct": 105.5527905187287,
+      "throughput_req_s": 118.79879657596891,
+      "vazao_atendida_req_s": 811.2329919540197,
+      "atraso_gerador_p99_ms": 3.5714258602820337,
+      "lote_medio": 3.8912
+    }
+  },
+  "qualidade_final": {
+    "f1_macro_ref": 0.9122821612244778,
+    "f1_macro_final": 0.9125366301730272,
+    "predicoes_alteradas": 4,
+    "f1_por_classe_ref": {
+      "P1 · crítico": 0.9174219536757301,
+      "P2 · alto": 0.9022332506203474,
+      "P3 · médio": 0.9281234925229137,
+      "P4 · baixo": 0.90134994807892
+    },
+    "f1_por_classe_final": {
+      "P1 · crítico": 0.9178841309823678,
+      "P2 · alto": 0.9025844930417495,
+      "P3 · médio": 0.9281234925229137,
+      "P4 · baixo": 0.9015544041450777
+    },
+    "veredito": {
+      "conclusao": "DENTRO",
+      "frase": "DENTRO do orçamento: com 95% de confiança, a queda de F1 é de no máximo 0.05 p.p. (orçamento: 1.00).",
+      "queda_pp": -0.025446894854941338,
+      "ic_inf_pp": -0.1259411555372264,
+      "ic_sup_pp": 0.051967687263802236,
+      "confianca": 0.95,
+      "mcnemar": {
+        "so_ref_acerta": 1,
+        "so_novo_acerta": 2,
+        "p_valor": 1.0
+      }
+    }
+  },
+  "portao_ci": {
+    "medido": {
+      "p95_ms": 1.848430002428357,
+      "throughput_req_s": 598.9921941357082,
+      "artefato_mb": 23.639407,
+      "queda_f1_pp": 0.051967687263802236
+    },
+    "aprovado": true,
+    "falhas": []
+  }
+}
